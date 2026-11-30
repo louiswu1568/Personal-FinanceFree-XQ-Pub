@@ -177,7 +177,7 @@ async function handleManualUnlock(passkey) {
     }
 
     const decrypted = await decryptReportPayload(currentRawData, passkey.trim());
-    sessionStorage.setItem('ff_auth_key', passkey.trim());
+    localStorage.setItem('ff_auth_key', passkey.trim());
     hideVaultModal();
     updateVaultStatusUI(true);
     renderAll(decrypted);
@@ -237,10 +237,10 @@ function updateVaultStatusUI(isUnlocked) {
 }
 
 window.promptRelock = function() {
-  const currentKey = sessionStorage.getItem('ff_auth_key');
+  const currentKey = localStorage.getItem('ff_auth_key');
   if (currentKey) {
     if (confirm('是否要重新鎖定安全金庫？\n鎖定後將清除本機暫存金鑰並返回密碼驗證畫面。')) {
-      sessionStorage.removeItem('ff_auth_key');
+      localStorage.removeItem('ff_auth_key');
       showVaultModal();
     }
   } else {
@@ -277,9 +277,9 @@ async function initDashboardAuth() {
   const urlParams = new URLSearchParams(window.location.search);
   const urlToken = urlParams.get('auth') || urlParams.get('key') || urlParams.get('token');
 
-  // If token present in URL, cache it into sessionStorage & clean URL
+  // If token present in URL, cache it into localStorage & clean URL
   if (urlToken && urlToken.trim()) {
-    sessionStorage.setItem('ff_auth_key', urlToken.trim());
+    localStorage.setItem('ff_auth_key', urlToken.trim());
     // Clean auth from URL query without reloading
     urlParams.delete('auth');
     urlParams.delete('key');
@@ -288,7 +288,7 @@ async function initDashboardAuth() {
     window.history.replaceState({}, document.title, window.location.pathname + newQuery + window.location.hash);
   }
 
-  const sessionKey = sessionStorage.getItem('ff_auth_key');
+  const sessionKey = localStorage.getItem('ff_auth_key');
 
   try {
     currentRawData = await fetchReportJson();
@@ -310,7 +310,7 @@ async function initDashboardAuth() {
         return;
       } catch (e) {
         console.warn('Session passkey failed to decrypt, showing unlock dialog:', e);
-        sessionStorage.removeItem('ff_auth_key');
+        localStorage.removeItem('ff_auth_key');
         showVaultModal('⚠️ 上次儲存之密鑰已失效或有誤，請重新輸入！');
       }
     } else {
