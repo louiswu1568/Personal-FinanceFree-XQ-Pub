@@ -1,0 +1,10 @@
+{
+  "name": "FinanceFree-XQ 加密戰情室",
+  "short_name": "FinanceFree",
+  "description": "台股量化四大投組與被動收入 AES-256-GCM 加密戰情室 (v5.8)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b132b",
+  "theme_color": "#0b132b",
+  "orientation": "portrait-primary"
+}
